@@ -2,329 +2,272 @@
   'use strict';
 
   // =========================================================================
-  // INLINE FALLBACK DATABASE (used only if opened offline via file://)
-  // On Vercel / HTTP, quotes.json is loaded dynamically.
+  // INLINE FALLBACK DATABASE (synced with quotes.json for offline file:// use)
   // =========================================================================
   const FALLBACK_DB = {
-  "signs": {
-    "aquarius": {
-      "nameFr": "Verseau",
-      "nameEn": "Aquarius",
-      "symbol": "♒",
-      "element": "air",
-      "dateRange": "20 Jan - 18 Fev",
-      "accent": "#38bdf8",
-      "nebula": "#123c69",
-      "nodes": [
-        [0.22, 0.24], [0.30, 0.29], [0.35, 0.21], [0.43, 0.25], [0.38, 0.35],
-        [0.48, 0.42], [0.55, 0.38], [0.62, 0.48], [0.56, 0.58], [0.69, 0.63]
-      ],
-      "edges": [[0,1],[1,2],[2,3],[1,4],[4,5],[5,6],[6,7],[5,8],[8,9],[7,9]],
-      "challengeQuotes": [
-        "Votre esprit visionnaire du Verseau transformera 2027 en une annee d'innovations et d'abondance fulgurante.",
-        "Sous l'etoile Sadalmelik, vos idees les plus audacieuses trouveront un echo financier et humain exceptionnel en 2027."
-      ],
-      "mysteryQuotes": [
-        "Une percee creative inattendue des le printemps 2027 propulsera vos projets vers de nouveaux sommets.",
-        "Le Verseau vous offre une liberte nouvelle : osez le grand saut, les etoiles assurent votre envol."
-      ],
-      "wishes": [
-        "Que 2027 libere votre genie creatif et attire des opportunites aussi vastes que le ciel d'hiver.",
-        "Que chaque connexion nouvelle en 2027 devienne un tremplin vers votre reussite."
-      ]
-    },
-    "pisces": {
-      "nameFr": "Poissons",
-      "nameEn": "Pisces",
-      "symbol": "♓",
-      "element": "water",
-      "dateRange": "19 Fev - 20 Mar",
-      "accent": "#2dd4bf",
-      "nebula": "#0f3d4c",
-      "nodes": [
-        [0.24, 0.28], [0.31, 0.34], [0.27, 0.41], [0.38, 0.45],
-        [0.48, 0.52], [0.58, 0.47], [0.66, 0.39], [0.72, 0.45], [0.65, 0.53]
-      ],
-      "edges": [[0,1],[1,2],[2,0],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,5]],
-      "challengeQuotes": [
-        "Votre intuition legendaire des Poissons sera votre boussole d'or tout au long de 2027.",
-        "Comme les deux courants des Poissons, harmonie interieure et prosperite s'unissent pour vous en 2027."
-      ],
-      "mysteryQuotes": [
-        "Un reve que vous gardiez secret depuis longtemps prendra forme concrete avant l'ete 2027.",
-        "Faites confiance a votre sixieme sens : il vous guidera vers une rencontre ou une offre en or."
-      ],
-      "wishes": [
-        "Que 2027 berce vos journees de serenite, d'inspiration artistique et de douceur partagee.",
-        "Que l'ocean des possibles vous apporte abondance et paix profonde en 2027."
-      ]
-    },
-    "aries": {
-      "nameFr": "Belier",
-      "nameEn": "Aries",
-      "symbol": "♈",
-      "element": "fire",
-      "dateRange": "21 Mar - 19 Avr",
-      "accent": "#fb7185",
-      "nebula": "#4c1428",
-      "nodes": [
-        [0.28, 0.32], [0.42, 0.36], [0.56, 0.43], [0.66, 0.51]
-      ],
-      "edges": [[0,1],[1,2],[2,3]],
-      "challengeQuotes": [
-        "Votre flamme de Belier embrase 2027 : premier a oser, premier a recolter les victoires !",
-        "Sous l'impulsion d'Hamal, votre energie conquerante attire succes rapides et recompenses meritees."
-      ],
-      "mysteryQuotes": [
-        "Un defi audacieux en debut d'annee vous placera directement sous les projecteurs.",
-        "Votre courage naturel ouvrira une porte que tout le monde croyait fermee."
-      ],
-      "wishes": [
-        "Que 2027 nourrisse votre feu sacre d'aventures palpitantes et de triomphes eclatants.",
-        "Que chaque obstacle se transforme en tremplin sous vos pas de Belier en 2027."
-      ]
-    },
-    "taurus": {
-      "nameFr": "Taureau",
-      "nameEn": "Taurus",
-      "symbol": "♉",
-      "element": "earth",
-      "dateRange": "20 Avr - 20 Mai",
-      "accent": "#34d399",
-      "nebula": "#0c3b2e",
-      "nodes": [
-        [0.25, 0.28], [0.38, 0.36], [0.46, 0.43], [0.54, 0.49],
-        [0.44, 0.53], [0.64, 0.38], [0.72, 0.32]
-      ],
-      "edges": [[0,1],[1,2],[2,3],[2,4],[4,3],[3,5],[5,6]],
-      "challengeQuotes": [
-        "Votre constance de Taureau batit en 2027 un empire solide de prosperite et de confort.",
-        "Sous l'eclat d'Aldebaran, vos investissements patients portent enfin leurs fruits les plus precieux."
-      ],
-      "mysteryQuotes": [
-        "Une stabilite financiere nouvelle s'installe durablement dans votre vie en 2027.",
-        "Prenez le temps de savourer : 2027 vous reserve des plaisirs raffines et des reussites durables."
-      ],
-      "wishes": [
-        "Que 2027 ancre votre vie dans l'abondance, la beaute et la tranquillite d'esprit.",
-        "Que chaque graine semee avec patience fleurisse genereusement en 2027."
-      ]
-    },
-    "gemini": {
-      "nameFr": "Gemeaux",
-      "nameEn": "Gemini",
-      "symbol": "♊",
-      "element": "air",
-      "dateRange": "21 Mai - 20 Juin",
-      "accent": "#fde047",
-      "nebula": "#1d3557",
-      "nodes": [
-        [0.32, 0.22], [0.35, 0.35], [0.31, 0.52], [0.29, 0.65],
-        [0.54, 0.24], [0.56, 0.39], [0.59, 0.55], [0.62, 0.67]
-      ],
-      "edges": [[0,1],[1,2],[2,3],[4,5],[5,6],[6,7],[1,5]],
-      "challengeQuotes": [
-        "Votre vivacite d'esprit des Gemeaux double vos chances : 2027 est l'annee des echanges gagnants !",
-        "Castor et Pollux eclairent vos projets multiples : chaque conversation peut devenir une opportunite."
-      ],
-      "mysteryQuotes": [
-        "Un message ou un appel inattendu en 2027 changera le cours de votre semestre.",
-        "Votre curiosite vous menera vers un apprentissage ultra-lucratif cette annee."
-      ],
-      "wishes": [
-        "Que 2027 multiplie les rires, les voyages inspirants et les idees brillantes.",
-        "Que votre agilite legendaire vous ouvre toutes les scenes en 2027."
-      ]
-    },
-    "cancer": {
-      "nameFr": "Cancer",
-      "nameEn": "Cancer",
-      "symbol": "♋",
-      "element": "water",
-      "dateRange": "21 Juin - 22 Juil",
-      "accent": "#93c5fd",
-      "nebula": "#172554",
-      "nodes": [
-        [0.38, 0.24], [0.46, 0.38], [0.48, 0.48], [0.34, 0.62], [0.62, 0.61]
-      ],
-      "edges": [[0,1],[1,2],[2,3],[2,4]],
-      "challengeQuotes": [
-        "Votre coeur genereux de Cancer attire en 2027 protection, chaleur familiale et prosperite.",
-        "La Lune veille sur votre foyer : 2027 scelle votre securite et votre epanouissement affectif."
-      ],
-      "mysteryQuotes": [
-        "Un projet lie a votre foyer ou a vos proches connaitra un succes inespere en 2027.",
-        "Votre loyaute sera recompensee au centuple par quelqu'un qui compte enormement."
-      ],
-      "wishes": [
-        "Que 2027 enveloppe ceux que vous aimez de lumiere, de sante et de tendresse.",
-        "Que votre refuge interieur rayonne de joie et d'abondance toute l'annee."
-      ]
-    },
-    "leo": {
-      "nameFr": "Lion",
-      "nameEn": "Leo",
-      "symbol": "♌",
-      "element": "fire",
-      "dateRange": "23 Juil - 22 Aou",
-      "accent": "#fbbf24",
-      "nebula": "#451a03",
-      "nodes": [
-        [0.30, 0.25], [0.24, 0.34], [0.29, 0.44], [0.40, 0.42],
-        [0.43, 0.56], [0.62, 0.52], [0.72, 0.46], [0.66, 0.62]
-      ],
-      "edges": [[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6],[6,7],[7,4]],
-      "challengeQuotes": [
-        "Votre aura solaire de Lion domine 2027 : charisme, reconnaissance et triomphes royaux !",
-        "Sous l'eclat de Regulus, votre leadership naturel attire fortune et admiration."
-      ],
-      "mysteryQuotes": [
-        "Une distinction ou une promotion majeure vous attend sous le soleil de 2027.",
-        "Brillez sans retenue : cette annee recompense votre generosite et votre panache."
-      ],
-      "wishes": [
-        "Que 2027 soit votre scene d'or, remplie de gloire, d'amour passionne et de fierte.",
-        "Que votre lumiere inspire le monde et vous revienne en mille benedictions."
-      ]
-    },
-    "virgo": {
-      "nameFr": "Vierge",
-      "nameEn": "Virgo",
-      "symbol": "♍",
-      "element": "earth",
-      "dateRange": "23 Aou - 22 Sep",
-      "accent": "#a7f3d0",
-      "nebula": "#064e3b",
-      "nodes": [
-        [0.24, 0.30], [0.36, 0.36], [0.46, 0.44], [0.58, 0.42],
-        [0.68, 0.36], [0.52, 0.58], [0.64, 0.64]
-      ],
-      "edges": [[0,1],[1,2],[2,3],[3,4],[2,5],[5,6]],
-      "challengeQuotes": [
-        "Votre precision d'orfevre de la Vierge transforme chaque detail de 2027 en reussite parfaite.",
-        "Sous l'etoile Spica, votre rigueur et votre intelligence ouvrent les portes de l'excellence."
-      ],
-      "mysteryQuotes": [
-        "Une organisation nouvelle que vous mettez en place liberera temps et revenus bonus.",
-        "Votre sens du discernement vous evitera un piege et vous menera au meilleur choix."
-      ],
-      "wishes": [
-        "Que 2027 vous offre clarte d'esprit, sante impeccable et satisfaction du devoir accompli.",
-        "Que l'harmonie regne dans vos projets comme dans votre coeur toute l'annee."
-      ]
-    },
-    "libra": {
-      "nameFr": "Balance",
-      "nameEn": "Libra",
-      "symbol": "♎",
-      "element": "air",
-      "dateRange": "23 Sep - 22 Oct",
-      "accent": "#f472b6",
-      "nebula": "#3b1747",
-      "nodes": [
-        [0.32, 0.34], [0.48, 0.24], [0.64, 0.36], [0.54, 0.56], [0.38, 0.54]
-      ],
-      "edges": [[0,1],[1,2],[2,3],[3,4],[4,0],[0,2]],
-      "challengeQuotes": [
-        "Votre elegance de Balance equilibre parfaitement ambition et bonheur en 2027.",
-        "Des alliances prestigieuses et des accords gagnants marquent votre constellation cette annee."
-      ],
-      "mysteryQuotes": [
-        "Un partenariat financier ou creatif scelle en 2027 depassera toutes vos attentes.",
-        "L'harmonie revient la ou vous l'attendiez le moins, avec une touche de magie."
-      ],
-      "wishes": [
-        "Que 2027 soit placee sous le signe de la beaute, de la justice et des rencontres inspirantes.",
-        "Que chaque plateau de votre Balance penche vers la joie et la prosperite."
-      ]
-    },
-    "scorpio": {
-      "nameFr": "Scorpion",
-      "nameEn": "Scorpio",
-      "symbol": "♏",
-      "element": "water",
-      "dateRange": "23 Oct - 21 Nov",
-      "accent": "#c084fc",
-      "nebula": "#2e1065",
-      "nodes": [
-        [0.24, 0.24], [0.28, 0.34], [0.36, 0.38], [0.46, 0.44],
-        [0.54, 0.54], [0.62, 0.62], [0.70, 0.58], [0.69, 0.48]
-      ],
-      "edges": [[0,2],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]],
-      "challengeQuotes": [
-        "Votre magnetisme de Scorpion fait de 2027 une annee de metamorphose et de puissance.",
-        "Sous l'oeil rouge d'Antares, votre determination sans faille decroche les plus grands trophees."
-      ],
-      "mysteryQuotes": [
-        "Un secret revele ou une intuition fulgurante vous donnera une longueur d'avance decisive.",
-        "Votre capacite a renaitre plus fort(e) fait de 2027 votre plus belle revanche."
-      ],
-      "wishes": [
-        "Que 2027 honore votre intensite par des passions vraies et des victoires profondes.",
-        "Que votre pouvoir interieur attire l'abondance et la loyaute absolue."
-      ]
-    },
-    "sagittarius": {
-      "nameFr": "Sagittaire",
-      "nameEn": "Sagittarius",
-      "symbol": "♐",
-      "element": "fire",
-      "dateRange": "22 Nov - 21 Dec",
-      "accent": "#f97316",
-      "nebula": "#431407",
-      "nodes": [
-        [0.28, 0.36], [0.40, 0.28], [0.52, 0.34], [0.54, 0.48],
-        [0.42, 0.54], [0.66, 0.40], [0.62, 0.60]
-      ],
-      "edges": [[0,1],[1,2],[2,3],[3,4],[4,0],[2,5],[3,6]],
-      "challengeQuotes": [
-        "Votre fleche de Sagittaire vise droit vers les etoiles : 2027 promet voyages et expansion !",
-        "L'optimisme legendaire de votre signe attire chance, liberte et horizons nouveaux."
-      ],
-      "mysteryQuotes": [
-        "Une destination lointaine ou un projet international illuminera votre calendrier 2027.",
-        "Visez plus haut que d'habitude : l'univers ajuste votre trajectoire vers le succes."
-      ],
-      "wishes": [
-        "Que 2027 elargisse vos horizons avec des decouvertes inoubliables et une joie contagieuse.",
-        "Que l'aventure vous sourie a chaque carrefour de cette nouvelle annee."
-      ]
-    },
-    "capricorn": {
-      "nameFr": "Capricorne",
-      "nameEn": "Capricorn",
-      "symbol": "♑",
-      "element": "earth",
-      "dateRange": "22 Dec - 19 Jan",
-      "accent": "#60a5fa",
-      "nebula": "#0f172a",
-      "nodes": [
-        [0.26, 0.32], [0.44, 0.28], [0.66, 0.30], [0.56, 0.52], [0.42, 0.56]
-      ],
-      "edges": [[0,1],[1,2],[2,3],[3,4],[4,0]],
-      "challengeQuotes": [
-        "Votre ascension de Capricorne atteint un sommet historique en 2027 : discipline recompensee !",
-        "Chaque effort passe devient une fondation en or pour votre reussite de cette annee."
-      ],
-      "mysteryQuotes": [
-        "Une responsabilite prestigieuse ou un gain majeur couronnera votre perseverance.",
-        "Le sommet est a portee de main : continuez avec votre calme olympien."
-      ],
-      "wishes": [
-        "Que 2027 consolide vos ambitions et vous offre le temps de celebrer chaque victoire.",
-        "Que la sagesse et la prosperite marchent a vos cotes toute l'annee."
-      ]
+    "signs": {
+      "aquarius": {
+        "nameFr": "Verseau",
+        "nameEn": "Aquarius",
+        "symbol": "♒",
+        "element": "air",
+        "dateRange": "20 Jan - 18 Fev",
+        "accent": "#38bdf8",
+        "nebula": "#123c69",
+        "nodes": [
+          [0.22, 0.24], [0.30, 0.29], [0.35, 0.21], [0.43, 0.25], [0.38, 0.35],
+          [0.48, 0.42], [0.55, 0.38], [0.62, 0.48], [0.56, 0.58], [0.69, 0.63]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [5, 6], [6, 7], [5, 8], [8, 9], [7, 9]],
+        "challengeQuotes": [
+          "Ton esprit visionnaire du Verseau va transformer 2027 en une annee d'innovations et d'abondance fulgurante.",
+          "Sous l'etoile Sadalmelik, tes idees les plus audacieuses trouveront un echo financier et humain exceptionnel en 2027."
+        ],
+        "mysteryQuotes": [
+          "Une percee creative inattendue des le printemps 2027 propulsera tes projets vers de nouveaux sommets.",
+          "Le Verseau t'offre une liberte nouvelle : ose le grand saut, les etoiles assurent ton envol."
+        ]
+      },
+      "pisces": {
+        "nameFr": "Poissons",
+        "nameEn": "Pisces",
+        "symbol": "♓",
+        "element": "water",
+        "dateRange": "19 Fev - 20 Mar",
+        "accent": "#2dd4bf",
+        "nebula": "#0f3d4c",
+        "nodes": [
+          [0.24, 0.28], [0.31, 0.34], [0.27, 0.41], [0.38, 0.45],
+          [0.48, 0.52], [0.58, 0.47], [0.66, 0.39], [0.72, 0.45], [0.65, 0.53]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 5]],
+        "challengeQuotes": [
+          "Ton intuition legendaire des Poissons sera ta boussole d'or tout au long de 2027.",
+          "Comme les deux courants des Poissons, harmonie interieure et prosperite s'unissent pour toi en 2027."
+        ],
+        "mysteryQuotes": [
+          "Un reve que tu gardais secret depuis longtemps prendra forme concrete avant l'ete 2027.",
+          "Fais confiance a ton sixieme sens : il te guidera vers une rencontre ou une offre en or."
+        ]
+      },
+      "aries": {
+        "nameFr": "Belier",
+        "nameEn": "Aries",
+        "symbol": "♈",
+        "element": "fire",
+        "dateRange": "21 Mar - 19 Avr",
+        "accent": "#fb7185",
+        "nebula": "#4c1428",
+        "nodes": [
+          [0.28, 0.32], [0.42, 0.36], [0.56, 0.43], [0.66, 0.51]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3]],
+        "challengeQuotes": [
+          "Ta flamme de Belier embrase 2027 : premier a oser, premier a recolter les victoires !",
+          "Sous l'impulsion d'Hamal, ton energie conquerante attire succes rapides et recompenses meritees."
+        ],
+        "mysteryQuotes": [
+          "Un defi audacieux en debut d'annee te placera directement sous les projecteurs.",
+          "Ton courage naturel ouvrira une porte que tout le monde croyait fermee."
+        ]
+      },
+      "taurus": {
+        "nameFr": "Taureau",
+        "nameEn": "Taurus",
+        "symbol": "♉",
+        "element": "earth",
+        "dateRange": "20 Avr - 20 Mai",
+        "accent": "#34d399",
+        "nebula": "#0c3b2e",
+        "nodes": [
+          [0.25, 0.28], [0.38, 0.36], [0.46, 0.43], [0.54, 0.49],
+          [0.44, 0.53], [0.64, 0.38], [0.72, 0.32]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3], [2, 4], [4, 3], [3, 5], [5, 6]],
+        "challengeQuotes": [
+          "Ta constance de Taureau batit en 2027 un empire solide de prosperite et de confort.",
+          "Sous l'eclat d'Aldebaran, tes investissements patients portent enfin leurs fruits les plus precieux."
+        ],
+        "mysteryQuotes": [
+          "Une stabilite financiere nouvelle s'installe durablement dans ta vie en 2027.",
+          "Prends le temps de savourer : 2027 te reserve des plaisirs raffines et des reussites durables."
+        ]
+      },
+      "gemini": {
+        "nameFr": "Gemeaux",
+        "nameEn": "Gemini",
+        "symbol": "♊",
+        "element": "air",
+        "dateRange": "21 Mai - 20 Juin",
+        "accent": "#fde047",
+        "nebula": "#1d3557",
+        "nodes": [
+          [0.32, 0.22], [0.35, 0.35], [0.31, 0.52], [0.29, 0.65],
+          [0.54, 0.24], [0.56, 0.39], [0.59, 0.55], [0.62, 0.67]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 7], [1, 5]],
+        "challengeQuotes": [
+          "Ta vivacite d'esprit des Gemeaux double tes chances : 2027 est l'annee des echanges gagnants !",
+          "Castor et Pollux eclairent tes projets multiples : chaque conversation peut devenir une opportunite."
+        ],
+        "mysteryQuotes": [
+          "Un message ou un appel inattendu en 2027 changera le cours de ton semestre.",
+          "Ta curiosite te menera vers un apprentissage ultra-lucratif cette annee."
+        ]
+      },
+      "cancer": {
+        "nameFr": "Cancer",
+        "nameEn": "Cancer",
+        "symbol": "♋",
+        "element": "water",
+        "dateRange": "21 Juin - 22 Juil",
+        "accent": "#93c5fd",
+        "nebula": "#172554",
+        "nodes": [
+          [0.38, 0.24], [0.46, 0.38], [0.48, 0.48], [0.34, 0.62], [0.62, 0.61]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3], [2, 4]],
+        "challengeQuotes": [
+          "Ton coeur genereux de Cancer attire en 2027 protection, chaleur familiale et prosperite.",
+          "La Lune veille sur ton foyer : 2027 scelle ta securite et ton epanouissement affectif."
+        ],
+        "mysteryQuotes": [
+          "Un projet lie a ton foyer ou a tes proches connaitra un succes inespere en 2027.",
+          "Ta loyaute sera recompensee au centuple par quelqu'un qui compte enormement."
+        ]
+      },
+      "leo": {
+        "nameFr": "Lion",
+        "nameEn": "Leo",
+        "symbol": "♌",
+        "element": "fire",
+        "dateRange": "23 Juil - 22 Aou",
+        "accent": "#fbbf24",
+        "nebula": "#451a03",
+        "nodes": [
+          [0.30, 0.25], [0.24, 0.34], [0.29, 0.44], [0.40, 0.42],
+          [0.43, 0.56], [0.62, 0.52], [0.72, 0.46], [0.66, 0.62]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6], [6, 7], [7, 4]],
+        "challengeQuotes": [
+          "Ton aura solaire de Lion domine 2027 : charisme, reconnaissance et triomphes royaux !",
+          "Sous l'eclat de Regulus, ton leadership naturel attire fortune et admiration."
+        ],
+        "mysteryQuotes": [
+          "Une distinction ou une promotion majeure t'attend sous le soleil de 2027.",
+          "Brille sans retenue : cette annee recompense ta generosite et ton panache."
+        ]
+      },
+      "virgo": {
+        "nameFr": "Vierge",
+        "nameEn": "Virgo",
+        "symbol": "♍",
+        "element": "earth",
+        "dateRange": "23 Aou - 22 Sep",
+        "accent": "#a7f3d0",
+        "nebula": "#064e3b",
+        "nodes": [
+          [0.24, 0.30], [0.36, 0.36], [0.46, 0.44], [0.58, 0.42],
+          [0.68, 0.36], [0.52, 0.58], [0.64, 0.64]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6]],
+        "challengeQuotes": [
+          "Ta precision d'orfevre de la Vierge transforme chaque detail de 2027 en reussite parfaite.",
+          "Sous l'etoile Spica, ta rigueur et ton intelligence ouvrent les portes de l'excellence."
+        ],
+        "mysteryQuotes": [
+          "Une organisation nouvelle que tu mets en place liberera temps et revenus bonus.",
+          "Ton sens du discernement t'evitera un piege et te menera au meilleur choix."
+        ]
+      },
+      "libra": {
+        "nameFr": "Balance",
+        "nameEn": "Libra",
+        "symbol": "♎",
+        "element": "air",
+        "dateRange": "23 Sep - 22 Oct",
+        "accent": "#f472b6",
+        "nebula": "#3b1747",
+        "nodes": [
+          [0.32, 0.34], [0.48, 0.24], [0.64, 0.36], [0.54, 0.56], [0.38, 0.54]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2]],
+        "challengeQuotes": [
+          "Ton elegance de Balance equilibre parfaitement ambition et bonheur en 2027.",
+          "Des alliances prestigieuses et des accords gagnants marquent ta constellation cette annee."
+        ],
+        "mysteryQuotes": [
+          "Un partenariat financier ou creatif scelle en 2027 depassera toutes tes attentes.",
+          "L'harmonie revient la ou tu l'attendais le moins, avec une touche de magie."
+        ]
+      },
+      "scorpio": {
+        "nameFr": "Scorpion",
+        "nameEn": "Scorpio",
+        "symbol": "♏",
+        "element": "water",
+        "dateRange": "23 Oct - 21 Nov",
+        "accent": "#c084fc",
+        "nebula": "#2e1065",
+        "nodes": [
+          [0.24, 0.24], [0.28, 0.34], [0.36, 0.38], [0.46, 0.44],
+          [0.54, 0.54], [0.62, 0.62], [0.70, 0.58], [0.69, 0.48]
+        ],
+        "edges": [[0, 2], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7]],
+        "challengeQuotes": [
+          "Ton magnetisme de Scorpion fait de 2027 une annee de metamorphose et de puissance.",
+          "Sous l'oeil rouge d'Antares, ta determination sans faille decroche les plus grands trophees."
+        ],
+        "mysteryQuotes": [
+          "Un secret revele ou une intuition fulgurante te donnera une longueur d'avance decisive.",
+          "Ta capacite a renaitre plus fort(e) fait de 2027 ta plus belle revanche."
+        ]
+      },
+      "sagittarius": {
+        "nameFr": "Sagittaire",
+        "nameEn": "Sagittarius",
+        "symbol": "♐",
+        "element": "fire",
+        "dateRange": "22 Nov - 21 Dec",
+        "accent": "#f97316",
+        "nebula": "#431407",
+        "nodes": [
+          [0.28, 0.36], [0.40, 0.28], [0.52, 0.34], [0.54, 0.48],
+          [0.42, 0.54], [0.66, 0.40], [0.62, 0.60]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [2, 5], [3, 6]],
+        "challengeQuotes": [
+          "Ta fleche de Sagittaire vise droit vers les etoiles : 2027 promet voyages et expansion !",
+          "L'optimisme legendaire de ton signe attire chance, liberte et horizons nouveaux."
+        ],
+        "mysteryQuotes": [
+          "Une destination lointaine ou un projet international illuminera ton calendrier 2027.",
+          "Vise plus haut que d'habitude : l'univers ajuste ta trajectoire vers le succes."
+        ]
+      },
+      "capricorn": {
+        "nameFr": "Capricorne",
+        "nameEn": "Capricorn",
+        "symbol": "♑",
+        "element": "earth",
+        "dateRange": "22 Dec - 19 Jan",
+        "accent": "#60a5fa",
+        "nebula": "#0f172a",
+        "nodes": [
+          [0.26, 0.32], [0.44, 0.28], [0.66, 0.30], [0.56, 0.52], [0.42, 0.56]
+        ],
+        "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]],
+        "challengeQuotes": [
+          "Ton ascension de Capricorne atteint un sommet historique en 2027 : discipline recompensee !",
+          "Chaque effort passe devient une fondation en or pour ta reussite de cette annee."
+        ],
+        "mysteryQuotes": [
+          "Une responsabilite prestigieuse ou un gain majeur couronnera ta perseverance.",
+          "Le sommet est a portee de main : continue avec ton calme olympien."
+        ]
+      }
     }
-  },
-  "wheelPredictions": [
-    { "label": "JACKPOT 2027", "color": "#0284c7", "text": "Une rentree d'argent majeure marquera votre annee sous le signe du succes !" },
-    { "label": "VOYAGE ETOILE", "color": "#4f46e5", "text": "De grands horizons s'ouvrent : preparez-vous a un voyage inoubliable." },
-    { "label": "AMOUR COSMIQUE", "color": "#0369a1", "text": "Des liens profonds et lumineux rechaufferont votre coeur toute l'annee." },
-    { "label": "SUCCES PRO", "color": "#3730a3", "text": "Vos talents seront reconnus et recompenses au plus haut niveau." },
-    { "label": "SERENITE", "color": "#0e7490", "text": "Une paix interieure inebranlable guidera chacun de vos pas en 2027." },
-    { "label": "COUP DE CHANCE", "color": "#6d28d9", "text": "Les synchronicites joueront en votre faveur au moment parfait !" }
-  ]
-};
+  };
 
   let quotesDB = FALLBACK_DB;
 
@@ -349,11 +292,6 @@
       timerId: null,
       goalScore: 25000,
     },
-    wheel: {
-      spinning: false,
-      angle: 0,
-    },
-    selectedWishTheme: 'prosperity',
   };
 
   // =========================================================================
@@ -363,8 +301,6 @@
     welcome: document.getElementById('view-welcome'),
     challenge: document.getElementById('view-challenge'),
     mystery: document.getElementById('view-mystery'),
-    wheel: document.getElementById('view-wheel'),
-    wishes: document.getElementById('view-wishes'),
   };
 
   const navItems = document.querySelectorAll('.nav-item');
@@ -421,17 +357,27 @@
   }
 
   function getActiveSignData() {
-    return quotesDB.signs[state.zodiacKey] || quotesDB.signs.aquarius || FALLBACK_DB.signs.aquarius;
+    return (quotesDB.signs && (quotesDB.signs[state.zodiacKey] || quotesDB.signs.aquarius)) || {
+      nameFr: 'Verseau',
+      nameEn: 'Aquarius',
+      symbol: '♒',
+      accent: '#38bdf8',
+      nebula: '#123c69',
+      nodes: [[0.22, 0.24], [0.38, 0.35], [0.55, 0.38], [0.69, 0.63]],
+      edges: [[0, 1], [1, 2], [2, 3]],
+      challengeQuotes: ['2027 te reserve de belles reussites et une annee lumineuse.'],
+      mysteryQuotes: ['Une belle surprise t’attend des le debut de 2027.'],
+    };
   }
 
   function applyZodiacTheme(signKey) {
-    state.zodiacKey = quotesDB.signs[signKey] ? signKey : 'aquarius';
+    state.zodiacKey = quotesDB.signs && quotesDB.signs[signKey] ? signKey : 'aquarius';
     const sign = getActiveSignData();
 
     zodiacSelect.value = state.zodiacKey;
-    detectedSignPill.innerHTML = `✦ Constellation active : <strong>${sign.symbol} ${sign.nameFr}</strong>`;
+    detectedSignPill.innerHTML = `✦ Ta constellation : <strong>${sign.symbol} ${sign.nameFr}</strong>`;
     constellationBadgeText.textContent = `${sign.symbol} ${sign.nameFr.toUpperCase()} · ${sign.nameEn.toUpperCase()}`;
-    greetingSignature.textContent = `— Constellation ${sign.nameFr} ${sign.symbol} · 2027`;
+    greetingSignature.textContent = `— Avec toute mon amitie · ${sign.nameFr} ${sign.symbol} 2027`;
 
     document.documentElement.style.setProperty('--cyan-glow', sign.accent);
     document.documentElement.style.setProperty('--bg-nebula-2', sign.nebula);
@@ -441,8 +387,7 @@
     const day = parseInt(birthDayInput.value, 10);
     const month = parseInt(birthMonthSelect.value, 10);
     if (day >= 1 && day <= 31 && month >= 1 && month <= 12) {
-      const key = getZodiacFromDate(day, month);
-      applyZodiacTheme(key);
+      applyZodiacTheme(getZodiacFromDate(day, month));
     }
   }
 
@@ -452,7 +397,6 @@
     applyZodiacTheme(zodiacSelect.value);
   });
 
-  // Load quotes.json from server (Vercel / HTTP)
   fetch('quotes.json')
     .then((res) => {
       if (!res.ok) throw new Error('Network response was not ok');
@@ -462,7 +406,6 @@
       if (data && data.signs) {
         quotesDB = data;
         applyZodiacTheme(state.zodiacKey);
-        drawWheel(state.wheel.angle);
       }
     })
     .catch(() => {
@@ -532,7 +475,7 @@
   });
 
   // =========================================================================
-  // LETTER-BY-LETTER DECODING ANIMATION & ACCENT NORMALIZER
+  // TYPEWRITER + DECODING ANIMATION & ACCENT NORMALIZER
   // =========================================================================
   const CIPHER_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789✦✧⋆*';
 
@@ -546,7 +489,7 @@
       .replace(/[\u0300-\u036f]/g, '');
   }
 
-  function decodeText(element, rawText, speedMs = 40) {
+  function decodeText(element, rawText, speedMs = 36) {
     if (!element) return;
     if (element._decodeTimer) clearInterval(element._decodeTimer);
 
@@ -585,7 +528,7 @@
   }
 
   document.querySelectorAll('.decode-target').forEach((el) => {
-    decodeText(el, el.dataset.text || el.textContent, 40);
+    decodeText(el, el.dataset.text || el.textContent, 38);
   });
 
   // =========================================================================
@@ -605,16 +548,16 @@
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
     stars.length = 0;
-    const count = Math.min(240, Math.floor((width * height) / 6200));
+    const count = Math.min(220, Math.floor((width * height) / 6800));
     for (let i = 0; i < count; i++) {
       stars.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.7 + 0.4,
-        alpha: Math.random() * 0.7 + 0.25,
-        twinkleSpeed: Math.random() * 0.025 + 0.008,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random() * 0.65 + 0.25,
+        twinkleSpeed: Math.random() * 0.02 + 0.006,
         phase: Math.random() * Math.PI * 2,
-        depth: Math.random() * 0.6 + 0.2,
+        depth: Math.random() * 0.5 + 0.2,
       });
     }
   }
@@ -623,11 +566,11 @@
   resizeCanvas();
 
   window.addEventListener('mousemove', (e) => {
-    mouseOffsetX = (e.clientX / width - 0.5) * 18;
-    mouseOffsetY = (e.clientY / height - 0.5) * 18;
+    mouseOffsetX = (e.clientX / width - 0.5) * 16;
+    mouseOffsetY = (e.clientY / height - 0.5) * 16;
   });
 
-  function spawnSparkle(x, y, maxRadius = 26, color = '#fef08a') {
+  function spawnSparkle(x, y, maxRadius = 24, color = '#fef08a') {
     sparkles.push({
       x,
       y,
@@ -646,7 +589,7 @@
     ctx.globalAlpha = Math.max(0, alpha);
     ctx.fillStyle = color;
     ctx.shadowColor = color;
-    ctx.shadowBlur = 14;
+    ctx.shadowBlur = 12;
     ctx.beginPath();
     for (let i = 0; i < 8; i++) {
       const r = i % 2 === 0 ? outerR : innerR;
@@ -709,10 +652,10 @@
 
     ctx.save();
     ctx.strokeStyle = sign.accent;
-    ctx.globalAlpha = 0.36;
-    ctx.lineWidth = 1.7;
+    ctx.globalAlpha = 0.34;
+    ctx.lineWidth = 1.6;
     ctx.shadowColor = sign.accent;
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = 10;
     sign.edges.forEach(([a, b]) => {
       if (!pts[a] || !pts[b]) return;
       ctx.beginPath();
@@ -723,11 +666,11 @@
     ctx.restore();
 
     pts.forEach((pt, idx) => {
-      const pulse = 3.2 + Math.sin(time * 0.0022 + idx) * 1.1;
+      const pulse = 3 + Math.sin(time * 0.0022 + idx) * 1;
       ctx.save();
       ctx.fillStyle = '#f0f9ff';
       ctx.shadowColor = sign.accent;
-      ctx.shadowBlur = 16;
+      ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, pulse, 0, Math.PI * 2);
       ctx.fill();
@@ -752,13 +695,13 @@
 
     drawActiveConstellation(time);
 
-    if (time - lastAmbientSparkle > 650) {
+    if (time - lastAmbientSparkle > 750) {
       lastAmbientSparkle = time;
       const sign = getActiveSignData();
       spawnSparkle(
         Math.random() * width,
         Math.random() * height,
-        14 + Math.random() * 16,
+        14 + Math.random() * 14,
         Math.random() > 0.45 ? '#fef08a' : sign.accent
       );
     }
@@ -858,7 +801,7 @@
     hudPlayerName.textContent = `${state.playerName.toUpperCase()} ${sign.symbol}`;
 
     SoundFX.sparkleChime();
-    spawnSparkle(window.innerWidth / 2, window.innerHeight / 2, 42, sign.accent);
+    spawnSparkle(window.innerWidth / 2, window.innerHeight / 2, 40, sign.accent);
     switchView('challenge');
     resetChallengeUI();
   });
@@ -969,13 +912,13 @@
 
     const sign = getActiveSignData();
     SoundFX.sparkleChime();
-    spawnMoney3D(null, null, 36);
+    spawnMoney3D(null, null, 20);
     for (let i = 0; i < 8; i++) {
       setTimeout(() => {
         spawnSparkle(
           window.innerWidth * (0.2 + Math.random() * 0.6),
           window.innerHeight * (0.2 + Math.random() * 0.6),
-          36,
+          34,
           i % 2 === 0 ? '#fef08a' : sign.accent
         );
       }, i * 110);
@@ -985,10 +928,14 @@
     wishCountEl.textContent = state.wishCount;
 
     const signQuote = pickRandom(sign.challengeQuotes);
+    const personalMessage =
+      `${state.playerName}, c'est Marcien..., Je te souhaite une tres bonne annee 2027, pleine de joie, de sante et de reussite, et surtout beaucoup d'argent 😇🫠. ` +
+      `Cote etoiles (${sign.nameFr} ${sign.symbol}) : ${signQuote}`;
+
     showGreetingReveal(
       state.playerName,
       `${sign.symbol} ${sign.nameFr.toUpperCase()} · ${state.challenge.score.toLocaleString('fr-FR')} € (${state.challenge.taps} TAPS)`,
-      `Cher(ere) ${state.playerName}, ${signQuote}`
+      personalMessage
     );
   }
 
@@ -1016,8 +963,8 @@
   function showGreetingReveal(name, fortuneTag, message) {
     greetingOverlay.hidden = false;
     greetingFortuneTag.textContent = fortuneTag;
-    decodeText(greetingRecipient, `A ${name.toUpperCase()}`, 48);
-    decodeText(greetingMessage, message, 34);
+    decodeText(greetingRecipient, `POUR TOI, ${name.toUpperCase()}`, 44);
+    decodeText(greetingMessage, message, 32);
   }
 
   closeGreetingBtn.addEventListener('click', () => {
@@ -1054,34 +1001,34 @@
     g.globalAlpha = 0.55;
     g.lineWidth = 2;
     g.beginPath();
-    g.arc(480, 270, 225, 0, Math.PI * 2);
+    g.arc(480, 270, 230, 0, Math.PI * 2);
     g.stroke();
     g.globalAlpha = 1;
 
     g.fillStyle = sign.accent;
-    g.font = '16px Audiowide, sans-serif';
+    g.font = '15px Poppins, sans-serif';
     g.textAlign = 'center';
-    g.fillText(`ALL I WISH YOU · ${sign.nameFr.toUpperCase()} ${sign.symbol} 2027`, 480, 115);
+    g.fillText(`VOEUX DE MARCIEN · ${sign.nameFr.toUpperCase()} ${sign.symbol} 2027`, 480, 108);
 
     g.fillStyle = '#ffffff';
-    g.font = 'bold 34px Audiowide, sans-serif';
-    g.fillText(`A ${state.playerName.toUpperCase()}`, 480, 185);
+    g.font = 'bold 32px Audiowide, sans-serif';
+    g.fillText(`POUR TOI, ${state.playerName.toUpperCase()}`, 480, 168);
 
     g.fillStyle = '#fef08a';
-    g.font = 'bold 18px Audiowide, sans-serif';
-    g.fillText(greetingFortuneTag.textContent, 480, 230);
+    g.font = 'bold 16px Audiowide, sans-serif';
+    g.fillText(greetingFortuneTag.textContent, 480, 210);
 
     g.fillStyle = '#e0f2fe';
-    g.font = '17px Audiowide, sans-serif';
+    g.font = '15px Poppins, sans-serif';
     const words = greetingMessage.textContent.split(' ');
     let line = '';
-    let y = 285;
+    let y = 258;
     words.forEach((word) => {
       const test = line + word + ' ';
-      if (g.measureText(test).width > 360) {
+      if (g.measureText(test).width > 370) {
         g.fillText(line.trim(), 480, y);
         line = word + ' ';
-        y += 28;
+        y += 24;
       } else {
         line = test;
       }
@@ -1089,8 +1036,8 @@
     if (line) g.fillText(line.trim(), 480, y);
 
     g.fillStyle = sign.accent;
-    g.font = '14px sans-serif';
-    g.fillText(`— Constellation ${sign.nameFr} ${sign.symbol} · 2027`, 480, 445);
+    g.font = '600 14px Poppins, sans-serif';
+    g.fillText(`— Avec toute mon amitie 😇· ${sign.nameFr} ${sign.symbol} 2027`, 480, 455);
 
     const link = document.createElement('a');
     link.download = `voeux-2027-${state.playerName.toLowerCase()}.png`;
@@ -1099,7 +1046,7 @@
   });
 
   // =========================================================================
-  // VIEW 3: MYSTERY BOX (uses quotes.json per zodiac sign)
+  // VIEW 3: MYSTERY BOX (tu-form + Marcien + quotes.json)
   // =========================================================================
   const mysteryBoxTrigger = document.getElementById('mystery-box-trigger');
   const mysteryBox = document.getElementById('mystery-box');
@@ -1113,145 +1060,22 @@
     mysteryBox.classList.add('opened');
     SoundFX.sparkleChime();
     const rect = mysteryBox.getBoundingClientRect();
-    spawnSparkle(rect.left + rect.width / 2, rect.top + 20, 42, '#fef08a');
+    spawnSparkle(rect.left + rect.width / 2, rect.top + 20, 40, '#fef08a');
     spawnMoney3D(rect.left + rect.width / 2, rect.top + 20, 8);
 
     const msg = pickRandom(sign.mysteryQuotes);
     mysteryResult.hidden = false;
-    decodeText(mysteryDecodedText, `🎁 ${state.playerName} (${sign.symbol} ${sign.nameFr}) — ${msg}`, 36);
+    decodeText(
+      mysteryDecodedText,
+      `🎁 ${state.playerName}, Je te souhaite une merveilleuse annee 2027 🐱! (${sign.symbol} ${sign.nameFr}) — ${msg}`,
+      34
+    );
   }
 
   mysteryBoxTrigger.addEventListener('click', openMysteryBox);
   mysteryResetBtn.addEventListener('click', () => {
     mysteryBox.classList.remove('opened');
     mysteryResult.hidden = true;
-  });
-
-  // =========================================================================
-  // VIEW 4: NEW YEAR WHEEL (uses quotes.json)
-  // =========================================================================
-  const wheelCanvas = document.getElementById('wheel-canvas');
-  const wCtx = wheelCanvas.getContext('2d');
-  const spinWheelBtn = document.getElementById('spin-wheel-btn');
-  const wheelResult = document.getElementById('wheel-result');
-  const wheelDecodedText = document.getElementById('wheel-decoded-text');
-
-  function drawWheel(angle) {
-    const slices = quotesDB.wheelPredictions || FALLBACK_DB.wheelPredictions;
-    const cx = 160;
-    const cy = 160;
-    const r = 152;
-    const sliceAngle = (Math.PI * 2) / slices.length;
-
-    wCtx.clearRect(0, 0, 320, 320);
-    slices.forEach((sl, i) => {
-      const start = angle + i * sliceAngle;
-      const end = start + sliceAngle;
-
-      wCtx.beginPath();
-      wCtx.moveTo(cx, cy);
-      wCtx.arc(cx, cy, r, start, end);
-      wCtx.closePath();
-      wCtx.fillStyle = sl.color;
-      wCtx.fill();
-      wCtx.strokeStyle = 'rgba(186, 230, 253, 0.5)';
-      wCtx.lineWidth = 2;
-      wCtx.stroke();
-
-      wCtx.save();
-      wCtx.translate(cx, cy);
-      wCtx.rotate(start + sliceAngle / 2);
-      wCtx.fillStyle = '#fef08a';
-      wCtx.font = 'bold 11px Audiowide, sans-serif';
-      wCtx.textAlign = 'right';
-      wCtx.fillText(sl.label, r - 14, 4);
-      wCtx.restore();
-    });
-
-    wCtx.beginPath();
-    wCtx.arc(cx, cy, 22, 0, Math.PI * 2);
-    wCtx.fillStyle = '#030917';
-    wCtx.fill();
-    wCtx.strokeStyle = '#fbbf24';
-    wCtx.lineWidth = 3;
-    wCtx.stroke();
-  }
-  drawWheel(0);
-
-  spinWheelBtn.addEventListener('click', () => {
-    if (state.wheel.spinning) return;
-    state.wheel.spinning = true;
-    wheelResult.hidden = true;
-
-    const slices = quotesDB.wheelPredictions || FALLBACK_DB.wheelPredictions;
-    const startAngle = state.wheel.angle;
-    const extraSpins = Math.PI * 2 * (5 + Math.random() * 4);
-    const duration = 3400;
-    const startTime = performance.now();
-
-    function animateSpin(now) {
-      const t = Math.min(1, (now - startTime) / duration);
-      const easeOut = 1 - Math.pow(1 - t, 3);
-      state.wheel.angle = startAngle + extraSpins * easeOut;
-      drawWheel(state.wheel.angle);
-
-      if (t < 1) {
-        requestAnimationFrame(animateSpin);
-      } else {
-        state.wheel.spinning = false;
-        const sliceAngle = (Math.PI * 2) / slices.length;
-        const normalized = (((-Math.PI / 2 - state.wheel.angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        const index = Math.floor(normalized / sliceAngle);
-        const chosen = slices[index];
-        const sign = getActiveSignData();
-
-        SoundFX.sparkleChime();
-        spawnSparkle(window.innerWidth / 2, window.innerHeight / 2, 40, sign.accent);
-        wheelResult.hidden = false;
-        decodeText(
-          wheelDecodedText,
-          `🎡 ${chosen.label} — ${state.playerName} (${sign.symbol} ${sign.nameFr}), ${chosen.text}`,
-          22
-        );
-      }
-    }
-    requestAnimationFrame(animateSpin);
-  });
-
-  // =========================================================================
-  // VIEW 5: WISH GENERATOR (uses quotes.json per zodiac sign + theme)
-  // =========================================================================
-  const themeChips = document.querySelectorAll('.theme-chip');
-  const generateWishBtn = document.getElementById('generate-wish-btn');
-  const wishResult = document.getElementById('wish-result');
-  const wishDecodedText = document.getElementById('wish-decoded-text');
-
-  const themePrefixes = {
-    prosperity: '💎 Prosperite',
-    love: '💫 Amour & Liens',
-    adventure: '🚀 Audace & Projets',
-    serenity: '🌌 Serenite',
-  };
-
-  themeChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      themeChips.forEach((c) => c.classList.remove('active'));
-      chip.classList.add('active');
-      state.selectedWishTheme = chip.dataset.theme;
-    });
-  });
-
-  generateWishBtn.addEventListener('click', () => {
-    const sign = getActiveSignData();
-    const line = pickRandom(sign.wishes);
-    const prefix = themePrefixes[state.selectedWishTheme] || '✨';
-
-    SoundFX.sparkleChime();
-    spawnSparkle(window.innerWidth / 2, window.innerHeight / 2, 38, sign.accent);
-    state.wishCount += 1;
-    wishCountEl.textContent = state.wishCount;
-    wishResult.hidden = false;
-    decodeText(wishDecodedText, `${prefix} · ${state.playerName} (${sign.symbol} ${sign.nameFr}) : ${line}`, 34);
   });
 
   // =========================================================================
@@ -1267,7 +1091,7 @@
     'UN VRAI STOICIEN VISE LE MILLION EN 2027 !',
     'TES DOIGTS SONT PLUS RAPIDES QUE LES ETOILES !',
     'PAS DE STRESS, QUE DES BILLETS EN 2027 !',
-    'MARC AURELE VALIDE TON STYLE COSMIQUE !',
+    'MARCIEN ET MARC AURELE VALIDENT TON STYLE !',
   ];
 
   if (stoicWidget && stoicOrb && stoicSpeech) {
@@ -1290,7 +1114,7 @@
       clearTimeout(stoicHideTimer);
       stoicHideTimer = setTimeout(() => {
         stoicSpeech.hidden = true;
-      }, 3000);
+      }, 5000);
     });
   }
 })();

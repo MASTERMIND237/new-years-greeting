@@ -7,16 +7,24 @@
 }
 
 @font-face {
-  font-family: 'Dune Rise';
-  src: url('fonts/DuneRise.woff') format('woff');
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Regular.ttf') format('truetype');
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
   --font-primary: 'Audiowide', sans-serif;
-  --font-secondary: 'Dune Rise', sans-serif;
+  --font-secondary: 'Poppins', sans-serif;
 
   --bg-deep: #030917;
   --bg-nebula-1: #0b2447;
@@ -26,10 +34,10 @@
   --gold: #fbbf24;
   --gold-bright: #fef08a;
   --indigo: #818cf8;
-  --glass-bg: rgba(10, 25, 52, 0.56);
-  --glass-border: rgba(186, 230, 253, 0.34);
+  --glass-bg: rgba(8, 20, 44, 0.62);
+  --glass-border: rgba(186, 230, 253, 0.24);
   --text-main: #ffffff;
-  --text-muted: rgba(240, 249, 255, 0.92);
+  --text-muted: rgba(240, 249, 255, 0.88);
 }
 
 *,
@@ -103,11 +111,9 @@ body {
 
 .brand-sub {
   font-family: var(--font-secondary);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.35px currentColor;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
   color: var(--cyan-soft);
 }
 
@@ -201,16 +207,14 @@ body {
   gap: 0.7rem;
   padding: 0.7rem 1.05rem;
   border-radius: 999px;
-  border: 1px solid rgba(186, 230, 253, 0.28);
+  border: 1px solid rgba(186, 230, 253, 0.22);
   background: rgba(6, 18, 40, 0.68);
   backdrop-filter: blur(10px);
   color: var(--text-muted);
   font-family: var(--font-secondary);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.3px currentColor;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   cursor: pointer;
   transition: all 0.25s ease;
   text-align: left;
@@ -300,35 +304,31 @@ body {
   font-family: var(--font-secondary);
   font-size: 0.78rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.35px currentColor;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   color: var(--cyan-glow);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
   text-transform: uppercase;
 }
 
 .hero-title,
 .module-title {
   font-family: var(--font-primary);
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-size: clamp(1.45rem, 3.8vw, 2.15rem);
   line-height: 1.15;
   color: #fff;
-  text-shadow: 0 0 22px rgba(56, 189, 248, 0.6);
-  margin-bottom: 0.85rem;
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  margin-bottom: 0.75rem;
 }
 
 .hero-subtitle,
 .module-desc {
   font-family: var(--font-secondary);
-  font-size: 0.94rem;
-  font-weight: 600;
-  -webkit-text-stroke: 0.32px currentColor;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-  line-height: 1.62;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--text-muted);
-  max-width: 34ch;
-  margin: 0 auto 1.45rem;
+  max-width: 36ch;
+  margin: 0 auto 1.35rem;
 }
 
 /* Form & Inputs */
@@ -388,15 +388,14 @@ body {
 .birth-row select,
 #zodiac-select {
   width: 100%;
-  padding: 0.62rem 0.78rem;
+  padding: 0.6rem 0.78rem;
   border-radius: 14px;
-  border: 1px solid rgba(125, 211, 252, 0.42);
+  border: 1px solid rgba(125, 211, 252, 0.35);
   background: rgba(3, 9, 23, 0.82);
   color: #fff;
   font-family: var(--font-secondary);
   font-size: 0.82rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.28px currentColor;
   outline: none;
   transition: border-color 0.2s;
 }
@@ -410,8 +409,7 @@ body {
 .or-divider {
   font-size: 0.7rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.25px currentColor;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
   text-transform: uppercase;
 }
@@ -419,11 +417,10 @@ body {
 .detected-sign-pill {
   padding: 0.4rem 0.82rem;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.18);
-  border: 1px solid rgba(125, 211, 252, 0.45);
-  font-size: 0.76rem;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  font-size: 0.78rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.28px currentColor;
   color: var(--cyan-soft);
 }
 
@@ -469,9 +466,7 @@ body {
   font-family: var(--font-secondary);
   font-size: 0.84rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.3px currentColor;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -509,10 +504,9 @@ body {
 
 .stat-label {
   font-family: var(--font-secondary);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.28px currentColor;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--text-muted);
 }
 
@@ -564,11 +558,9 @@ body {
   display: block;
   margin-top: 0.28rem;
   font-family: var(--font-secondary);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.28px currentColor;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: var(--cyan-soft);
   text-align: center;
 }
@@ -808,62 +800,6 @@ body {
   transform: translateY(-28px) rotate(-18deg);
 }
 
-/* VIEW 4: New Year Wheel */
-.wheel-wrapper {
-  position: relative;
-  width: 280px;
-  height: 280px;
-  margin: 0.5rem auto 1.25rem;
-}
-
-#wheel-canvas {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
-}
-
-.wheel-pointer {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  font-size: 1.4rem;
-  color: var(--gold-bright);
-  text-shadow: 0 0 10px var(--gold);
-}
-
-/* VIEW 5: Wish Generator */
-.wish-themes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.55rem;
-  margin-bottom: 1.25rem;
-}
-
-.theme-chip {
-  padding: 0.52rem 0.98rem;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: rgba(6, 18, 40, 0.72);
-  color: var(--text-muted);
-  font-family: var(--font-secondary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  -webkit-text-stroke: 0.28px currentColor;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.theme-chip.active,
-.theme-chip:hover {
-  border-color: var(--gold);
-  color: #fff;
-  background: rgba(251, 191, 36, 0.16);
-}
-
 /* Decoded Output Panels */
 .decoded-panel {
   margin-top: 1.2rem;
@@ -948,11 +884,9 @@ body {
 
 .greeting-signature {
   font-family: var(--font-secondary);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.3px currentColor;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--cyan-glow);
   margin-bottom: 1.35rem;
 }
@@ -1034,9 +968,8 @@ body {
   border: 1px solid var(--gold);
   color: var(--gold-bright);
   font-family: var(--font-secondary);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  -webkit-text-stroke: 0.28px currentColor;
   line-height: 1.35;
   text-align: right;
   box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
@@ -1245,10 +1178,5 @@ body {
 
   .piggy-core {
     width: 118px;
-  }
-
-  .wheel-wrapper {
-    width: 225px;
-    height: 225px;
   }
 }
