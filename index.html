@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ALL I WISH YOU — 2027 Constellation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Deep Space Starfield, Aquarius Constellation & 4-Point Sparkle Canvas -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+  <!-- 3D Falling Coins & Banknotes Layer -->
+  <div id="money-rain-layer" aria-hidden="true"></div>
+
+  <!-- Top Cosmic HUD -->
+  <header class="hud-top">
+    <div class="brand-lockup" id="brand-home" title="Retour a l'accueil">
+      <span class="brand-sub">ALL I</span>
+      <h1 class="brand-title">WISH</h1>
+      <span class="brand-sub brand-you">YOU · 2027</span>
+    </div>
+
+    <div class="hud-status">
+      <div class="constellation-badge" id="constellation-badge">
+        <span class="pulse-dot"></span>
+        <span id="constellation-badge-text">♒ VERSEAU · AQUARIUS</span>
+      </div>
+      <div class="wish-counter">
+        <span id="wish-count">2027</span>
+        <span class="hud-label">VOEUX ETOILES</span>
+      </div>
+      <button id="sound-toggle" class="icon-btn" aria-label="Activer ou couper le son" title="Son">
+        <span id="sound-icon">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Navigation HUD (inspired by reference constellation UI) -->
+  <nav class="hud-nav" id="hud-nav" aria-label="Modes de jeu">
+    <button class="nav-item active" data-view="challenge" id="nav-challenge">
+      <span class="nav-icon">🎮</span>
+      <span class="nav-text">New Year Challenge</span>
+    </button>
+    <button class="nav-item" data-view="mystery" id="nav-mystery">
+      <span class="nav-icon">🎁</span>
+      <span class="nav-text">Mystery Box</span>
+    </button>
+    <button class="nav-item" data-view="wheel" id="nav-wheel">
+      <span class="nav-icon">🎡</span>
+      <span class="nav-text">New Year Wheel</span>
+    </button>
+    <button class="nav-item" data-view="wishes" id="nav-wishes">
+      <span class="nav-icon">✨</span>
+      <span class="nav-text">Wish Generator</span>
+    </button>
+  </nav>
+
+  <!-- Main Interactive Stage -->
+  <main class="stage">
+    <!-- VIEW 1: WELCOME / NAME ENTRY -->
+    <section id="view-welcome" class="view active" aria-labelledby="welcome-heading">
+      <div class="cosmic-orb welcome-orb">
+        <div class="orb-ring orb-ring-outer"></div>
+        <div class="orb-ring orb-ring-inner"></div>
+
+        <div class="orb-content">
+          <p class="eyebrow decode-target" data-text="CONSTELLATION DU VERSEAU · EDITION 2027">CONSTELLATION DU VERSEAU · EDITION 2027</p>
+          <h2 id="welcome-heading" class="hero-title decode-target" data-text="ENTREZ DANS 2027">ENTREZ DANS 2027</h2>
+          <p class="hero-subtitle">
+            Inscrivez votre prenom pour activer votre etoile, remplir votre tirelire cosmique en 15 secondes et decoder votre voeu de Nouvel An.
+          </p>
+
+          <form id="welcome-form" class="name-form" autocomplete="off">
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="player-name-input"
+                maxlength="24"
+                placeholder="Votre prenom..."
+                required
+                aria-label="Votre prenom"
+              />
+            </div>
+
+            <div class="zodiac-picker-group">
+              <div class="birth-row">
+                <input
+                  type="number"
+                  id="birth-day"
+                  min="1"
+                  max="31"
+                  placeholder="Jour"
+                  aria-label="Jour de naissance"
+                />
+                <select id="birth-month" aria-label="Mois de naissance">
+                  <option value="">Mois...</option>
+                  <option value="1">Janvier</option>
+                  <option value="2">Fevrier</option>
+                  <option value="3">Mars</option>
+                  <option value="4">Avril</option>
+                  <option value="5">Mai</option>
+                  <option value="6">Juin</option>
+                  <option value="7">Juillet</option>
+                  <option value="8">Aout</option>
+                  <option value="9">Septembre</option>
+                  <option value="10">Octobre</option>
+                  <option value="11">Novembre</option>
+                  <option value="12">Decembre</option>
+                </select>
+              </div>
+              <div class="or-divider">ou choisissez votre marge / signe</div>
+              <select id="zodiac-select" aria-label="Signe astrologique ou tranche de dates">
+                <option value="aquarius">♒ Verseau (20 Jan - 18 Fev)</option>
+                <option value="pisces">♓ Poissons (19 Fev - 20 Mar)</option>
+                <option value="aries">♈ Belier (21 Mar - 19 Avr)</option>
+                <option value="taurus">♉ Taureau (20 Avr - 20 Mai)</option>
+                <option value="gemini">♊ Gemeaux (21 Mai - 20 Juin)</option>
+                <option value="cancer">♋ Cancer (21 Juin - 22 Juil)</option>
+                <option value="leo">♌ Lion (23 Juil - 22 Aou)</option>
+                <option value="virgo">♍ Vierge (23 Aou - 22 Sep)</option>
+                <option value="libra">♎ Balance (23 Sep - 22 Oct)</option>
+                <option value="scorpio">♏ Scorpion (23 Oct - 21 Nov)</option>
+                <option value="sagittarius">♐ Sagittaire (22 Nov - 21 Dec)</option>
+                <option value="capricorn">♑ Capricorne (22 Dec - 19 Jan)</option>
+              </select>
+              <div class="detected-sign-pill" id="detected-sign-pill">
+                ✦ Constellation active : <strong>♒ Verseau</strong>
+              </div>
+            </div>
+
+            <button type="submit" class="cta-btn">
+              <span>DEMARRER LE DEFI</span>
+              <span class="btn-spark">✦</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 15s NEW YEAR CHALLENGE (TAP-TO-FILL PIGGY BANK) -->
+    <section id="view-challenge" class="view" aria-labelledby="challenge-heading">
+      <div class="challenge-hud">
+        <div class="stat-pill">
+          <span class="stat-label">JOUEUR</span>
+          <span class="stat-value" id="hud-player-name">VOYAGEUR</span>
+        </div>
+        <div class="stat-pill timer-pill">
+          <span class="stat-label">TEMPS RESTANT</span>
+          <span class="stat-value" id="game-timer">15.0s</span>
+        </div>
+        <div class="stat-pill gain-pill">
+          <span class="stat-label">FORTUNE 2027</span>
+          <span class="stat-value" id="game-score">0 €</span>
+        </div>
+      </div>
+
+      <!-- Interactive Tap Zone & Futuristic Piggy Bank -->
+      <div class="tap-arena" id="tap-arena" role="button" tabindex="0" aria-label="Tapez rapidement pour remplir la tirelire">
+        <div class="arena-prompt" id="arena-prompt">
+          <p class="decode-target" data-text="TAPEZ LE PLUS VITE POSSIBLE !">TAPEZ LE PLUS VITE POSSIBLE !</p>
+          <span class="sub-hint">CLIC · ECRAN TACTILE · BARRE ESPACE (15 SECONDES)</span>
+        </div>
+
+        <!-- Futuristic Cosmic Piggy Bank SVG -->
+        <div class="piggy-container" id="piggy-container">
+          <div class="piggy-fill-ring">
+            <svg class="progress-ring" viewBox="0 0 220 220">
+              <circle class="progress-ring-bg" cx="110" cy="110" r="98" />
+              <circle class="progress-ring-fill" id="piggy-ring-fill" cx="110" cy="110" r="98" />
+            </svg>
+            <div class="piggy-core">
+              <!-- Stylized Cosmic Piggy Bank SVG -->
+              <svg class="piggy-svg" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="piggyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                    <stop offset="50%" stop-color="#818cf8" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.35" />
+                  </linearGradient>
+                  <linearGradient id="goldFillGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#f59e0b" />
+                    <stop offset="55%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#fef08a" />
+                  </linearGradient>
+                  <clipPath id="piggyBodyClip">
+                    <ellipse cx="82" cy="76" rx="50" ry="38" />
+                  </clipPath>
+                </defs>
+
+                <!-- Liquid Gold Fill Inside Piggy -->
+                <g clip-path="url(#piggyBodyClip)">
+                  <rect id="piggy-liquid" x="28" y="116" width="110" height="85" fill="url(#goldFillGrad)" opacity="0.88" />
+                </g>
+
+                <!-- Piggy Ears -->
+                <path d="M46 46 L36 22 L60 36 Z" fill="url(#piggyGrad)" stroke="#7dd3fc" stroke-width="2" />
+                <path d="M108 42 L120 20 L124 46 Z" fill="url(#piggyGrad)" stroke="#7dd3fc" stroke-width="2" />
+
+                <!-- Piggy Body -->
+                <ellipse cx="82" cy="76" rx="50" ry="38" fill="url(#piggyGrad)" stroke="#7dd3fc" stroke-width="2.5" />
+
+                <!-- Coin Slot on Top -->
+                <rect x="68" y="38" width="28" height="5" rx="2.5" fill="#fbbf24" stroke="#fef08a" stroke-width="1" />
+
+                <!-- Snout -->
+                <ellipse cx="30" cy="78" rx="11" ry="15" fill="rgba(56,189,248,0.25)" stroke="#7dd3fc" stroke-width="2" />
+                <circle cx="27" cy="74" r="2" fill="#e0f2fe" />
+                <circle cx="27" cy="82" r="2" fill="#e0f2fe" />
+
+                <!-- Eye -->
+                <circle cx="52" cy="64" r="4" fill="#fef08a" />
+                <circle cx="53" cy="63" r="1.5" fill="#0f172a" />
+
+                <!-- Legs -->
+                <rect x="52" y="108" width="12" height="16" rx="4" fill="rgba(56,189,248,0.25)" stroke="#7dd3fc" stroke-width="2" />
+                <rect x="96" y="108" width="12" height="16" rx="4" fill="rgba(56,189,248,0.25)" stroke="#7dd3fc" stroke-width="2" />
+
+                <!-- Curly Tail -->
+                <path d="M132 72 Q146 62 142 52 Q137 45 147 42" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" />
+
+                <!-- Constellation Star Emblem on Piggy -->
+                <path d="M84 64 L87 73 L96 76 L87 79 L84 88 L81 79 L72 76 L81 73 Z" fill="#fef08a" opacity="0.9" />
+              </svg>
+              <div class="piggy-percent" id="piggy-percent">0%</div>
+            </div>
+          </div>
+
+          <div class="combo-badge" id="combo-badge">x1 COMBO</div>
+        </div>
+
+        <button id="start-challenge-btn" class="cta-btn start-btn">
+          <span>LANCER LES 15 SECONDES</span>
+          <span class="btn-spark">✦</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MYSTERY BOX -->
+    <section id="view-mystery" class="view" aria-labelledby="mystery-heading">
+      <div class="cosmic-orb module-orb">
+        <p class="eyebrow">CADEAU STELLAIRE</p>
+        <h2 id="mystery-heading" class="module-title">MYSTERY BOX 2027</h2>
+        <p class="module-desc">Touchez le coffre du Verseau pour liberer votre message secret.</p>
+
+        <div class="mystery-box-stage" id="mystery-box-trigger" role="button" tabindex="0" aria-label="Ouvrir la Mystery Box">
+          <div class="mystery-box" id="mystery-box">
+            <div class="box-lid">
+              <div class="box-ribbon-top"></div>
+            </div>
+            <div class="box-body">
+              <div class="box-ribbon-front"></div>
+              <span class="box-emblem">✦</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="decoded-panel" id="mystery-result" hidden>
+          <p class="decoded-text" id="mystery-decoded-text"></p>
+          <button class="secondary-btn" id="mystery-reset-btn">NOUVELLE BOITE ✦</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: NEW YEAR WHEEL -->
+    <section id="view-wheel" class="view" aria-labelledby="wheel-heading">
+      <div class="cosmic-orb module-orb wheel-orb">
+        <p class="eyebrow">ORACLE DU VERSEAU</p>
+        <h2 id="wheel-heading" class="module-title">NEW YEAR WHEEL</h2>
+        <p class="module-desc">Faites tourner la roue celeste pour decouvrir votre prediction 2027.</p>
+
+        <div class="wheel-wrapper">
+          <div class="wheel-pointer">▼</div>
+          <canvas id="wheel-canvas" width="320" height="320"></canvas>
+        </div>
+
+        <button class="cta-btn" id="spin-wheel-btn">
+          <span>TOURNER LA ROUE</span>
+          <span class="btn-spark">✦</span>
+        </button>
+
+        <div class="decoded-panel" id="wheel-result" hidden>
+          <p class="decoded-text" id="wheel-decoded-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: WISH GENERATOR -->
+    <section id="view-wishes" class="view" aria-labelledby="wishes-heading">
+      <div class="cosmic-orb module-orb">
+        <p class="eyebrow">FORGE DE VOEUX</p>
+        <h2 id="wishes-heading" class="module-title">WISH GENERATOR</h2>
+        <p class="module-desc">Generez un voeu cosmique personnalise et gravez-le dans la constellation.</p>
+
+        <div class="wish-themes">
+          <button class="theme-chip active" data-theme="prosperity">💎 Prosperite</button>
+          <button class="theme-chip" data-theme="love">💫 Amour & Liens</button>
+          <button class="theme-chip" data-theme="adventure">🚀 Audace & Projets</button>
+          <button class="theme-chip" data-theme="serenity">🌌 Serenite</button>
+        </div>
+
+        <button class="cta-btn" id="generate-wish-btn">
+          <span>GENERER MON VOEU</span>
+          <span class="btn-spark">✦</span>
+        </button>
+
+        <div class="decoded-panel" id="wish-result" hidden>
+          <p class="decoded-text" id="wish-decoded-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL GREETING REVEAL OVERLAY (Constellation Glass Bubble like reference) -->
+    <section id="greeting-overlay" class="greeting-overlay" hidden aria-live="polite">
+      <div class="cosmic-orb greeting-orb">
+        <button class="close-orb-btn" id="close-greeting-btn" aria-label="Fermer">✕</button>
+        <p class="eyebrow" id="greeting-eyebrow">TRANSMISSION DECODEE · 2027</p>
+        <h2 class="greeting-recipient" id="greeting-recipient"></h2>
+        <div class="greeting-fortune-tag" id="greeting-fortune-tag"></div>
+        <p class="greeting-message" id="greeting-message"></p>
+        <p class="greeting-signature" id="greeting-signature">— La Constellation du Verseau ✦</p>
+
+        <div class="greeting-actions">
+          <button class="cta-btn" id="download-card-btn">
+            <span>TELECHARGER MA CARTE</span>
+            <span class="btn-spark">⬇</span>
+          </button>
+          <button class="secondary-btn" id="replay-challenge-btn">REJOUER LE DEFI</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Stoic Funky Buddy (Bottom Right) -->
+  <aside class="stoic-widget" id="stoic-widget" role="button" tabindex="0" aria-label="Coach Stoic 2027 - Cliquez pour une blague">
+    <div class="stoic-speech" id="stoic-speech" hidden>RESTE ZEN ET TAPE VITE !</div>
+    <div class="stoic-orb">
+      <div class="stoic-ring stoic-ring-outer"></div>
+      <div class="stoic-ring stoic-ring-inner"></div>
+      <img src="assets/stoic-buddy.jpg" alt="Marcus Aurelius 2027" class="stoic-img" />
+    </div>
+  </aside>
+
+  <!-- Bottom Minimal HUD -->
+  <footer class="hud-bottom">
+    <span>AQUARIUS · 2027 INTERACTIVE GREETING</span>
+    <span>HTML · CSS · JS — TELECHARGEABLE & HORS-LIGNE</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

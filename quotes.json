@@ -1,0 +1,320 @@
+{
+  "signs": {
+    "aquarius": {
+      "nameFr": "Verseau",
+      "nameEn": "Aquarius",
+      "symbol": "♒",
+      "element": "air",
+      "dateRange": "20 Jan - 18 Fev",
+      "accent": "#38bdf8",
+      "nebula": "#123c69",
+      "nodes": [
+        [0.22, 0.24], [0.30, 0.29], [0.35, 0.21], [0.43, 0.25], [0.38, 0.35],
+        [0.48, 0.42], [0.55, 0.38], [0.62, 0.48], [0.56, 0.58], [0.69, 0.63]
+      ],
+      "edges": [[0,1],[1,2],[2,3],[1,4],[4,5],[5,6],[6,7],[5,8],[8,9],[7,9]],
+      "challengeQuotes": [
+        "Votre esprit visionnaire du Verseau transformera 2027 en une annee d'innovations et d'abondance fulgurante.",
+        "Sous l'etoile Sadalmelik, vos idees les plus audacieuses trouveront un echo financier et humain exceptionnel en 2027."
+      ],
+      "mysteryQuotes": [
+        "Une percee creative inattendue des le printemps 2027 propulsera vos projets vers de nouveaux sommets.",
+        "Le Verseau vous offre une liberte nouvelle : osez le grand saut, les etoiles assurent votre envol."
+      ],
+      "wishes": [
+        "Que 2027 libere votre genie creatif et attire des opportunites aussi vastes que le ciel d'hiver.",
+        "Que chaque connexion nouvelle en 2027 devienne un tremplin vers votre reussite."
+      ]
+    },
+    "pisces": {
+      "nameFr": "Poissons",
+      "nameEn": "Pisces",
+      "symbol": "♓",
+      "element": "water",
+      "dateRange": "19 Fev - 20 Mar",
+      "accent": "#2dd4bf",
+      "nebula": "#0f3d4c",
+      "nodes": [
+        [0.24, 0.28], [0.31, 0.34], [0.27, 0.41], [0.38, 0.45],
+        [0.48, 0.52], [0.58, 0.47], [0.66, 0.39], [0.72, 0.45], [0.65, 0.53]
+      ],
+      "edges": [[0,1],[1,2],[2,0],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,5]],
+      "challengeQuotes": [
+        "Votre intuition legendaire des Poissons sera votre boussole d'or tout au long de 2027.",
+        "Comme les deux courants des Poissons, harmonie interieure et prosperite s'unissent pour vous en 2027."
+      ],
+      "mysteryQuotes": [
+        "Un reve que vous gardiez secret depuis longtemps prendra forme concrete avant l'ete 2027.",
+        "Faites confiance a votre sixieme sens : il vous guidera vers une rencontre ou une offre en or."
+      ],
+      "wishes": [
+        "Que 2027 berce vos journees de serenite, d'inspiration artistique et de douceur partagee.",
+        "Que l'ocean des possibles vous apporte abondance et paix profonde en 2027."
+      ]
+    },
+    "aries": {
+      "nameFr": "Belier",
+      "nameEn": "Aries",
+      "symbol": "♈",
+      "element": "fire",
+      "dateRange": "21 Mar - 19 Avr",
+      "accent": "#fb7185",
+      "nebula": "#4c1428",
+      "nodes": [
+        [0.28, 0.32], [0.42, 0.36], [0.56, 0.43], [0.66, 0.51]
+      ],
+      "edges": [[0,1],[1,2],[2,3]],
+      "challengeQuotes": [
+        "Votre flamme de Belier embrase 2027 : premier a oser, premier a recolter les victoires !",
+        "Sous l'impulsion d'Hamal, votre energie conquerante attire succes rapides et recompenses meritees."
+      ],
+      "mysteryQuotes": [
+        "Un defi audacieux en debut d'annee vous placera directement sous les projecteurs.",
+        "Votre courage naturel ouvrira une porte que tout le monde croyait fermee."
+      ],
+      "wishes": [
+        "Que 2027 nourrisse votre feu sacre d'aventures palpitantes et de triomphes eclatants.",
+        "Que chaque obstacle se transforme en tremplin sous vos pas de Belier en 2027."
+      ]
+    },
+    "taurus": {
+      "nameFr": "Taureau",
+      "nameEn": "Taurus",
+      "symbol": "♉",
+      "element": "earth",
+      "dateRange": "20 Avr - 20 Mai",
+      "accent": "#34d399",
+      "nebula": "#0c3b2e",
+      "nodes": [
+        [0.25, 0.28], [0.38, 0.36], [0.46, 0.43], [0.54, 0.49],
+        [0.44, 0.53], [0.64, 0.38], [0.72, 0.32]
+      ],
+      "edges": [[0,1],[1,2],[2,3],[2,4],[4,3],[3,5],[5,6]],
+      "challengeQuotes": [
+        "Votre constance de Taureau batit en 2027 un empire solide de prosperite et de confort.",
+        "Sous l'eclat d'Aldebaran, vos investissements patients portent enfin leurs fruits les plus precieux."
+      ],
+      "mysteryQuotes": [
+        "Une stabilite financiere nouvelle s'installe durablement dans votre vie en 2027.",
+        "Prenez le temps de savourer : 2027 vous reserve des plaisirs raffines et des reussites durables."
+      ],
+      "wishes": [
+        "Que 2027 ancre votre vie dans l'abondance, la beaute et la tranquillite d'esprit.",
+        "Que chaque graine semee avec patience fleurisse genereusement en 2027."
+      ]
+    },
+    "gemini": {
+      "nameFr": "Gemeaux",
+      "nameEn": "Gemini",
+      "symbol": "♊",
+      "element": "air",
+      "dateRange": "21 Mai - 20 Juin",
+      "accent": "#fde047",
+      "nebula": "#1d3557",
+      "nodes": [
+        [0.32, 0.22], [0.35, 0.35], [0.31, 0.52], [0.29, 0.65],
+        [0.54, 0.24], [0.56, 0.39], [0.59, 0.55], [0.62, 0.67]
+      ],
+      "edges": [[0,1],[1,2],[2,3],[4,5],[5,6],[6,7],[1,5]],
+      "challengeQuotes": [
+        "Votre vivacite d'esprit des Gemeaux double vos chances : 2027 est l'annee des echanges gagnants !",
+        "Castor et Pollux eclairent vos projets multiples : chaque conversation peut devenir une opportunite."
+      ],
+      "mysteryQuotes": [
+        "Un message ou un appel inattendu en 2027 changera le cours de votre semestre.",
+        "Votre curiosite vous menera vers un apprentissage ultra-lucratif cette annee."
+      ],
+      "wishes": [
+        "Que 2027 multiplie les rires, les voyages inspirants et les idees brillantes.",
+        "Que votre agilite legendaire vous ouvre toutes les scenes en 2027."
+      ]
+    },
+    "cancer": {
+      "nameFr": "Cancer",
+      "nameEn": "Cancer",
+      "symbol": "♋",
+      "element": "water",
+      "dateRange": "21 Juin - 22 Juil",
+      "accent": "#93c5fd",
+      "nebula": "#172554",
+      "nodes": [
+        [0.38, 0.24], [0.46, 0.38], [0.48, 0.48], [0.34, 0.62], [0.62, 0.61]
+      ],
+      "edges": [[0,1],[1,2],[2,3],[2,4]],
+      "challengeQuotes": [
+        "Votre coeur genereux de Cancer attire en 2027 protection, chaleur familiale et prosperite.",
+        "La Lune veille sur votre foyer : 2027 scelle votre securite et votre epanouissement affectif."
+      ],
+      "mysteryQuotes": [
+        "Un projet lie a votre foyer ou a vos proches connaitra un succes inespere en 2027.",
+        "Votre loyaute sera recompensee au centuple par quelqu'un qui compte enormement."
+      ],
+      "wishes": [
+        "Que 2027 enveloppe ceux que vous aimez de lumiere, de sante et de tendresse.",
+        "Que votre refuge interieur rayonne de joie et d'abondance toute l'annee."
+      ]
+    },
+    "leo": {
+      "nameFr": "Lion",
+      "nameEn": "Leo",
+      "symbol": "♌",
+      "element": "fire",
+      "dateRange": "23 Juil - 22 Aou",
+      "accent": "#fbbf24",
+      "nebula": "#451a03",
+      "nodes": [
+        [0.30, 0.25], [0.24, 0.34], [0.29, 0.44], [0.40, 0.42],
+        [0.43, 0.56], [0.62, 0.52], [0.72, 0.46], [0.66, 0.62]
+      ],
+      "edges": [[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6],[6,7],[7,4]],
+      "challengeQuotes": [
+        "Votre aura solaire de Lion domine 2027 : charisme, reconnaissance et triomphes royaux !",
+        "Sous l'eclat de Regulus, votre leadership naturel attire fortune et admiration."
+      ],
+      "mysteryQuotes": [
+        "Une distinction ou une promotion majeure vous attend sous le soleil de 2027.",
+        "Brillez sans retenue : cette annee recompense votre generosite et votre panache."
+      ],
+      "wishes": [
+        "Que 2027 soit votre scene d'or, remplie de gloire, d'amour passionne et de fierte.",
+        "Que votre lumiere inspire le monde et vous revienne en mille benedictions."
+      ]
+    },
+    "virgo": {
+      "nameFr": "Vierge",
+      "nameEn": "Virgo",
+      "symbol": "♍",
+      "element": "earth",
+      "dateRange": "23 Aou - 22 Sep",
+      "accent": "#a7f3d0",
+      "nebula": "#064e3b",
+      "nodes": [
+        [0.24, 0.30], [0.36, 0.36], [0.46, 0.44], [0.58, 0.42],
+        [0.68, 0.36], [0.52, 0.58], [0.64, 0.64]
+      ],
+      "edges": [[0,1],[1,2],[2,3],[3,4],[2,5],[5,6]],
+      "challengeQuotes": [
+        "Votre precision d'orfevre de la Vierge transforme chaque detail de 2027 en reussite parfaite.",
+        "Sous l'etoile Spica, votre rigueur et votre intelligence ouvrent les portes de l'excellence."
+      ],
+      "mysteryQuotes": [
+        "Une organisation nouvelle que vous mettez en place liberera temps et revenus bonus.",
+        "Votre sens du discernement vous evitera un piege et vous menera au meilleur choix."
+      ],
+      "wishes": [
+        "Que 2027 vous offre clarte d'esprit, sante impeccable et satisfaction du devoir accompli.",
+        "Que l'harmonie regne dans vos projets comme dans votre coeur toute l'annee."
+      ]
+    },
+    "libra": {
+      "nameFr": "Balance",
+      "nameEn": "Libra",
+      "symbol": "♎",
+      "element": "air",
+      "dateRange": "23 Sep - 22 Oct",
+      "accent": "#f472b6",
+      "nebula": "#3b1747",
+      "nodes": [
+        [0.32, 0.34], [0.48, 0.24], [0.64, 0.36], [0.54, 0.56], [0.38, 0.54]
+      ],
+      "edges": [[0,1],[1,2],[2,3],[3,4],[4,0],[0,2]],
+      "challengeQuotes": [
+        "Votre elegance de Balance equilibre parfaitement ambition et bonheur en 2027.",
+        "Des alliances prestigieuses et des accords gagnants marquent votre constellation cette annee."
+      ],
+      "mysteryQuotes": [
+        "Un partenariat financier ou creatif scelle en 2027 depassera toutes vos attentes.",
+        "L'harmonie revient la ou vous l'attendiez le moins, avec une touche de magie."
+      ],
+      "wishes": [
+        "Que 2027 soit placee sous le signe de la beaute, de la justice et des rencontres inspirantes.",
+        "Que chaque plateau de votre Balance penche vers la joie et la prosperite."
+      ]
+    },
+    "scorpio": {
+      "nameFr": "Scorpion",
+      "nameEn": "Scorpio",
+      "symbol": "♏",
+      "element": "water",
+      "dateRange": "23 Oct - 21 Nov",
+      "accent": "#c084fc",
+      "nebula": "#2e1065",
+      "nodes": [
+        [0.24, 0.24], [0.28, 0.34], [0.36, 0.38], [0.46, 0.44],
+        [0.54, 0.54], [0.62, 0.62], [0.70, 0.58], [0.69, 0.48]
+      ],
+      "edges": [[0,2],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]],
+      "challengeQuotes": [
+        "Votre magnetisme de Scorpion fait de 2027 une annee de metamorphose et de puissance.",
+        "Sous l'oeil rouge d'Antares, votre determination sans faille decroche les plus grands trophees."
+      ],
+      "mysteryQuotes": [
+        "Un secret revele ou une intuition fulgurante vous donnera une longueur d'avance decisive.",
+        "Votre capacite a renaitre plus fort(e) fait de 2027 votre plus belle revanche."
+      ],
+      "wishes": [
+        "Que 2027 honore votre intensite par des passions vraies et des victoires profondes.",
+        "Que votre pouvoir interieur attire l'abondance et la loyaute absolue."
+      ]
+    },
+    "sagittarius": {
+      "nameFr": "Sagittaire",
+      "nameEn": "Sagittarius",
+      "symbol": "♐",
+      "element": "fire",
+      "dateRange": "22 Nov - 21 Dec",
+      "accent": "#f97316",
+      "nebula": "#431407",
+      "nodes": [
+        [0.28, 0.36], [0.40, 0.28], [0.52, 0.34], [0.54, 0.48],
+        [0.42, 0.54], [0.66, 0.40], [0.62, 0.60]
+      ],
+      "edges": [[0,1],[1,2],[2,3],[3,4],[4,0],[2,5],[3,6]],
+      "challengeQuotes": [
+        "Votre fleche de Sagittaire vise droit vers les etoiles : 2027 promet voyages et expansion !",
+        "L'optimisme legendaire de votre signe attire chance, liberte et horizons nouveaux."
+      ],
+      "mysteryQuotes": [
+        "Une destination lointaine ou un projet international illuminera votre calendrier 2027.",
+        "Visez plus haut que d'habitude : l'univers ajuste votre trajectoire vers le succes."
+      ],
+      "wishes": [
+        "Que 2027 elargisse vos horizons avec des decouvertes inoubliables et une joie contagieuse.",
+        "Que l'aventure vous sourie a chaque carrefour de cette nouvelle annee."
+      ]
+    },
+    "capricorn": {
+      "nameFr": "Capricorne",
+      "nameEn": "Capricorn",
+      "symbol": "♑",
+      "element": "earth",
+      "dateRange": "22 Dec - 19 Jan",
+      "accent": "#60a5fa",
+      "nebula": "#0f172a",
+      "nodes": [
+        [0.26, 0.32], [0.44, 0.28], [0.66, 0.30], [0.56, 0.52], [0.42, 0.56]
+      ],
+      "edges": [[0,1],[1,2],[2,3],[3,4],[4,0]],
+      "challengeQuotes": [
+        "Votre ascension de Capricorne atteint un sommet historique en 2027 : discipline recompensee !",
+        "Chaque effort passe devient une fondation en or pour votre reussite de cette annee."
+      ],
+      "mysteryQuotes": [
+        "Une responsabilite prestigieuse ou un gain majeur couronnera votre perseverance.",
+        "Le sommet est a portee de main : continuez avec votre calme olympien."
+      ],
+      "wishes": [
+        "Que 2027 consolide vos ambitions et vous offre le temps de celebrer chaque victoire.",
+        "Que la sagesse et la prosperite marchent a vos cotes toute l'annee."
+      ]
+    }
+  },
+  "wheelPredictions": [
+    { "label": "JACKPOT 2027", "color": "#0284c7", "text": "Une rentree d'argent majeure marquera votre annee sous le signe du succes !" },
+    { "label": "VOYAGE ETOILE", "color": "#4f46e5", "text": "De grands horizons s'ouvrent : preparez-vous a un voyage inoubliable." },
+    { "label": "AMOUR COSMIQUE", "color": "#0369a1", "text": "Des liens profonds et lumineux rechaufferont votre coeur toute l'annee." },
+    { "label": "SUCCES PRO", "color": "#3730a3", "text": "Vos talents seront reconnus et recompenses au plus haut niveau." },
+    { "label": "SERENITE", "color": "#0e7490", "text": "Une paix interieure inebranlable guidera chacun de vos pas en 2027." },
+    { "label": "COUP DE CHANCE", "color": "#6d28d9", "text": "Les synchronicites joueront en votre faveur au moment parfait !" }
+  ]
+}
