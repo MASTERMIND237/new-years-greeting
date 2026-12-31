@@ -275,8 +275,10 @@
   // STATE
   // =========================================================================
   const state = {
-    playerName: 'Voyageur',
+    playerName: '',
     zodiacKey: 'aquarius',
+    zodiacSelected: false,
+    hasRegistered: false,
     soundEnabled: true,
     activeView: 'welcome',
     wishCount: 2027,
@@ -311,6 +313,7 @@
   const constellationBadgeText = document.getElementById('constellation-badge-text');
 
   const welcomeForm = document.getElementById('welcome-form');
+  const welcomeError = document.getElementById('welcome-error');
   const playerNameInput = document.getElementById('player-name-input');
   const birthDayInput = document.getElementById('birth-day');
   const birthMonthSelect = document.getElementById('birth-month');
@@ -371,13 +374,19 @@
   }
 
   function applyZodiacTheme(signKey) {
+    if (!signKey) {
+      state.zodiacSelected = false;
+      detectedSignPill.textContent = '✦ Entre ton prenom et ton signe pour continuer';
+      return;
+    }
     state.zodiacKey = quotesDB.signs && quotesDB.signs[signKey] ? signKey : 'aquarius';
+    state.zodiacSelected = true;
     const sign = getActiveSignData();
 
     zodiacSelect.value = state.zodiacKey;
     detectedSignPill.innerHTML = `✦ Ta constellation : <strong>${sign.symbol} ${sign.nameFr}</strong>`;
     constellationBadgeText.textContent = `${sign.symbol} ${sign.nameFr.toUpperCase()} · ${sign.nameEn.toUpperCase()}`;
-    greetingSignature.textContent = `— Avec toute mon amitie · ${sign.nameFr} ${sign.symbol} 2027`;
+    greetingSignature.textContent = `— Avec toute l'amitie de Marcien · ${sign.nameFr} ${sign.symbol} 2027`;
 
     document.documentElement.style.setProperty('--cyan-glow', sign.accent);
     document.documentElement.style.setProperty('--bg-nebula-2', sign.nebula);
@@ -388,6 +397,7 @@
     const month = parseInt(birthMonthSelect.value, 10);
     if (day >= 1 && day <= 31 && month >= 1 && month <= 12) {
       applyZodiacTheme(getZodiacFromDate(day, month));
+      if (welcomeError) welcomeError.hidden = true;
     }
   }
 
@@ -395,6 +405,7 @@
   birthMonthSelect.addEventListener('change', handleBirthDateChange);
   zodiacSelect.addEventListener('change', () => {
     applyZodiacTheme(zodiacSelect.value);
+    if (welcomeError) welcomeError.hidden = true;
   });
 
   fetch('quotes.json')
@@ -405,7 +416,9 @@
     .then((data) => {
       if (data && data.signs) {
         quotesDB = data;
-        applyZodiacTheme(state.zodiacKey);
+        if (state.zodiacSelected) {
+          applyZodiacTheme(state.zodiacKey);
+        }
       }
     })
     .catch(() => {
@@ -780,8 +793,21 @@
     });
   }
 
+  function showWelcomeError(msg, focusEl) {
+    if (welcomeError) {
+      welcomeError.textContent = msg;
+      welcomeError.hidden = false;
+    }
+    if (focusEl) focusEl.focus();
+  }
+
   navItems.forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (!state.hasRegistered) {
+        switchView('welcome');
+        showWelcomeError("Entre d'abord ton prenom et ton signe astrologique !", playerNameInput);
+        return;
+      }
       switchView(btn.dataset.view);
     });
   });
@@ -796,7 +822,29 @@
   welcomeForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const raw = playerNameInput.value.trim();
-    state.playerName = stripAccents(raw || 'Voyageur');
+    if (!raw) {
+      showWelcomeError('Entre ton prenom pour continuer !', playerNameInput);
+      return;
+    }
+
+    const day = parseInt(birthDayInput.value, 10);
+    const month = parseInt(birthMonthSelect.value, 10);
+    const hasBirthDate = day >= 1 && day <= 31 && month >= 1 && month <= 12;
+
+    if (!hasBirthDate && !zodiacSelect.value) {
+      showWelcomeError('Indique ta date de naissance ou choisis ton signe astrologique !', zodiacSelect);
+      return;
+    }
+
+    if (hasBirthDate) {
+      applyZodiacTheme(getZodiacFromDate(day, month));
+    } else {
+      applyZodiacTheme(zodiacSelect.value);
+    }
+
+    if (welcomeError) welcomeError.hidden = true;
+    state.hasRegistered = true;
+    state.playerName = stripAccents(raw);
     const sign = getActiveSignData();
     hudPlayerName.textContent = `${state.playerName.toUpperCase()} ${sign.symbol}`;
 

@@ -96,6 +96,7 @@
               </div>
               <div class="or-divider">ou choisis ta marge / ton signe</div>
               <select id="zodiac-select" aria-label="Ton signe astrologique ou tranche de dates">
+                <option value="" selected>Choisis ta marge ou ton signe...</option>
                 <option value="aquarius">♒ Verseau (20 Jan - 18 Fev)</option>
                 <option value="pisces">♓ Poissons (19 Fev - 20 Mar)</option>
                 <option value="aries">♈ Belier (21 Mar - 19 Avr)</option>
@@ -110,9 +111,11 @@
                 <option value="capricorn">♑ Capricorne (22 Dec - 19 Jan)</option>
               </select>
               <div class="detected-sign-pill" id="detected-sign-pill">
-                ✦ Ta constellation : <strong>♒ Verseau</strong>
+                ✦ Entre ton prenom et ton signe pour continuer
               </div>
             </div>
+
+            <p class="form-error" id="welcome-error" hidden></p>
 
             <button type="submit" class="cta-btn">
               <span>DEMARRER LE DEFI</span>
